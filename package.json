@@ -6,8 +6,7 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "serve": "npx serve . -p 3333",
-    "build": "echo \"Static build ready\""
+    "serve": "npx serve . -p 3333"
   },
   "keywords": [
     "kendra-lust",
