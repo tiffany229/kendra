@@ -1643,3 +1643,84 @@ button {
   color: rgba(255, 255, 255, 0.35);
   letter-spacing: 1px;
 }
+
+/* --------------------------------------------------------------------------
+   15. FOOTER SOCIAL MEDIA CONNECT
+   -------------------------------------------------------------------------- */
+.footer-social-wrap {
+  margin: 2rem auto 2.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.footer-social-label {
+  font-size: 0.72rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--rose-bright);
+  font-weight: 600;
+}
+
+.footer-social-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.social-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 1.35rem;
+  background: rgba(18, 22, 38, 0.85);
+  border: 1px solid var(--rose-border);
+  border-radius: var(--radius-full);
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+  transition: all var(--transition-smooth);
+  text-decoration: none;
+}
+
+.social-chip:hover {
+  transform: translateY(-3px);
+  border-color: var(--rose-bright);
+  box-shadow: 0 8px 25px var(--rose-glow);
+  background: rgba(30, 26, 46, 0.95);
+  color: #ffffff;
+}
+
+.social-chip.instagram:hover {
+  border-color: #f43f5e;
+  box-shadow: 0 8px 25px rgba(244, 63, 94, 0.45);
+}
+
+.social-chip.twitter-x:hover {
+  border-color: #ffffff;
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.25);
+}
+
+.social-chip .social-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+}
+
+.social-chip:hover .social-icon {
+  transform: scale(1.15);
+}
+
+.social-chip .handle {
+  color: var(--rose-light);
+  font-size: 0.78rem;
+  font-weight: 400;
+  margin-left: 0.25rem;
+}
+
