@@ -4,7 +4,8 @@
   "description": "Kendra Lust Luxury VIP Companion Portfolio — Tysons Corner, VA",
   "scripts": {
     "dev": "node server.js",
-    "serve": "npx serve . -p 3333"
+    "build": "node build.js",
+    "serve": "npx serve dist -p 3333"
   },
   "keywords": [
     "kendra-lust",
