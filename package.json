@@ -2,10 +2,8 @@
   "name": "kendra-lust-portfolio",
   "version": "1.0.0",
   "description": "Kendra Lust Luxury VIP Companion Portfolio — Tysons Corner, VA",
-  "main": "server.js",
   "scripts": {
     "dev": "node server.js",
-    "start": "node server.js",
     "serve": "npx serve . -p 3333"
   },
   "keywords": [
