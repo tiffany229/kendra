@@ -135,6 +135,13 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       openLightbox(idx);
     });
+
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(idx);
+      }
+    });
   });
 
   if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
@@ -430,13 +437,13 @@ document.addEventListener('DOMContentLoaded', () => {
             <span>Confidential Reservation Submitted Successfully!</span>
           </div>
           <p class="status-desc-text">
-            Thank you, <strong>${clientName}</strong>. Your private reservation request for <strong>${clientDuration}</strong> has been transmitted directly to Kendra Lust (<a href="mailto:bookkendralust@proton.me" style="color:var(--rose-bright);text-decoration:underline;">bookkendralust@proton.me</a>).
+            Thank you, <strong>${clientName}</strong>. Your private reservation request for <strong>${clientDuration}</strong> has been transmitted directly to Kendra Lust (<a href="mailto:bookings@jennifersmodel.com" style="color:var(--rose-bright);text-decoration:underline;">bookings@jennifersmodel.com</a>).
           </p>
           <p class="status-desc-text" style="font-size:0.86rem;color:var(--text-muted);margin-top:0.35rem;">
             Kendra will review your screening details and respond discreetly via email or phone within 30 minutes.
           </p>
           <div class="status-footer-note">
-            Direct VIP Concierge: <a href="mailto:bookkendralust@proton.me">bookkendralust@proton.me</a> • Base: Tysons Corner, VA (DC Metro)
+            Direct VIP Concierge: <a href="mailto:bookings@jennifersmodel.com">bookings@jennifersmodel.com</a> • Base: Tysons Corner, VA (DC Metro)
           </div>
         </div>
       `;
@@ -475,4 +482,45 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   handleFormSubmit('main-booking-form', 'booking-status');
+
+  /* --------------------------------------------------------------------------
+     08. HEADER SCROLL STATE, RATE PRE-FILL & EDITORIAL REVEALS
+     -------------------------------------------------------------------------- */
+  const siteHeader = document.getElementById('site-header');
+  if (siteHeader) {
+    const syncHeaderState = () => {
+      siteHeader.classList.toggle('scrolled', window.scrollY > 24);
+    };
+    syncHeaderState();
+    window.addEventListener('scroll', syncHeaderState, { passive: true });
+  }
+
+  // Pre-select duration in booking form when clicking a rate card button
+  const durationSelect = document.getElementById('bf-duration');
+  document.querySelectorAll('.rate-select-btn[data-duration]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tierValue = btn.getAttribute('data-duration');
+      if (durationSelect && tierValue) {
+        durationSelect.value = tierValue;
+        durationSelect.dispatchEvent(new Event('change'));
+      }
+    });
+  });
+
+  // Scroll-reveal transitions for editorial sections
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window && revealEls.length) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('revealed'));
+  }
 });
