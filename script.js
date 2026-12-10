@@ -507,20 +507,53 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Scroll-reveal transitions for editorial sections
+  // Scroll-reveal transitions for editorial sections (progressive + jump-safe)
   const revealEls = document.querySelectorAll('[data-reveal]');
-  if ('IntersectionObserver' in window && revealEls.length) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
-          observer.unobserve(entry.target);
+  if (revealEls.length) {
+    document.documentElement.classList.add('reveal-enabled');
+
+    const revealVisibleInViewport = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      revealEls.forEach(el => {
+        if (el.classList.contains('revealed')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= vh + 120 && rect.bottom >= -120) {
+          el.classList.add('revealed');
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    };
 
-    revealEls.forEach(el => revealObserver.observe(el));
-  } else {
-    revealEls.forEach(el => el.classList.add('revealed'));
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0, rootMargin: '120px 0px 120px 0px' });
+
+      revealEls.forEach(el => revealObserver.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('revealed'));
+    }
+
+    revealVisibleInViewport();
+    window.addEventListener('scroll', revealVisibleInViewport, { passive: true });
+    window.addEventListener('hashchange', () => setTimeout(revealVisibleInViewport, 50));
+
+    // When clicking anchor links (e.g. Select 2 Hours -> #booking), reveal target immediately
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', () => {
+        const hash = link.getAttribute('href');
+        if (hash && hash.length > 1) {
+          const target = document.querySelector(hash);
+          if (target) {
+            target.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('revealed'));
+          }
+        }
+        setTimeout(revealVisibleInViewport, 80);
+      });
+    });
   }
 });

@@ -156,14 +156,14 @@ button {
   }
 }
 
-/* Scroll Reveal */
-[data-reveal] {
+/* Scroll Reveal (progressive enhancement: only hidden when JS enables reveal mode) */
+html.reveal-enabled [data-reveal] {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-[data-reveal].revealed {
+html.reveal-enabled [data-reveal].revealed {
   opacity: 1;
   transform: translateY(0);
 }
@@ -478,17 +478,28 @@ button {
   position: sticky;
   top: 0;
   z-index: 100;
+  border-bottom: 1px solid var(--silk-border-subtle);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: var(--bg-glass);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--silk-border-subtle);
-  transition: background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: background var(--transition-fast);
 }
 
 .site-header.scrolled {
-  background: rgba(15, 5, 10, 0.94);
   border-bottom-color: var(--silk-border);
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+}
+
+.site-header.scrolled::before {
+  background: rgba(15, 5, 10, 0.94);
 }
 
 .header-content {
@@ -652,6 +663,7 @@ button {
 .hero-section {
   padding: 4.5rem 0 5rem;
   position: relative;
+  overflow-x: clip;
 }
 
 .hero-grid {
@@ -840,9 +852,9 @@ button {
 
 .hero-floating-seal {
   position: absolute;
-  bottom: 4.5rem;
-  left: -1.75rem;
-  padding: 0.8rem 1.15rem;
+  top: 2.25rem;
+  left: -1.5rem;
+  padding: 0.78rem 1.15rem;
   border-radius: var(--radius-sm);
   background: rgba(25, 8, 16, 0.92);
   border: 1px solid var(--silk-border);
@@ -850,6 +862,7 @@ button {
   box-shadow: 0 16px 35px rgba(0, 0, 0, 0.55);
   display: flex;
   flex-direction: column;
+  z-index: 3;
 }
 
 .seal-eyebrow {
@@ -886,7 +899,11 @@ button {
   .spec-cell:nth-child(2n) {
     border-right: none;
   }
+  .hero-silk-backdrop {
+    inset: -10px -8px 12px 10px;
+  }
   .hero-floating-seal {
+    top: 1rem;
     left: 0.75rem;
   }
 }
@@ -1161,13 +1178,12 @@ button {
 
 .dossier-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .dossier-card {
-  padding: 1.25rem 1.75rem;
+  padding: 1.5rem 1.4rem;
   border-right: 1px solid var(--silk-border-subtle);
-  border-bottom: 1px solid var(--silk-border-subtle);
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
@@ -1178,12 +1194,7 @@ button {
   background: rgba(227, 195, 157, 0.04);
 }
 
-.dossier-card:nth-child(3n) {
-  border-right: none;
-}
-
-.dossier-card-wide {
-  grid-column: span 2;
+.dossier-card:last-child {
   border-right: none;
 }
 
@@ -1196,23 +1207,25 @@ button {
 
 .dossier-value {
   font-family: var(--font-editorial);
-  font-size: 1.2rem;
+  font-size: 1.18rem;
   font-weight: 500;
   color: var(--text-ivory);
 }
 
-@media (max-width: 820px) {
+@media (max-width: 900px) {
   .dossier-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .dossier-card:nth-child(3n) {
-    border-right: 1px solid var(--silk-border-subtle);
+  .dossier-card {
+    border-bottom: 1px solid var(--silk-border-subtle);
   }
   .dossier-card:nth-child(2n) {
     border-right: none;
   }
-  .dossier-card-wide {
+  .dossier-card:last-child:nth-child(odd) {
     grid-column: span 2;
+    border-right: none;
+    border-bottom: none;
   }
 }
 
@@ -1220,12 +1233,14 @@ button {
   .dossier-grid {
     grid-template-columns: 1fr;
   }
-  .dossier-card,
-  .dossier-card:nth-child(3n) {
+  .dossier-card {
     border-right: none;
+    border-bottom: 1px solid var(--silk-border-subtle);
   }
-  .dossier-card-wide {
+  .dossier-card:last-child,
+  .dossier-card:last-child:nth-child(odd) {
     grid-column: span 1;
+    border-bottom: none;
   }
   .dossier-ledger-header {
     flex-direction: column;
