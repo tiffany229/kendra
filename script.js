@@ -437,13 +437,13 @@ document.addEventListener('DOMContentLoaded', () => {
             <span>Confidential Reservation Submitted Successfully!</span>
           </div>
           <p class="status-desc-text">
-            Thank you, <strong>${clientName}</strong>. Your private reservation request for <strong>${clientDuration}</strong> has been transmitted directly to Kendra Lust (<a href="mailto:bookings@jennifersmodel.com" style="color:var(--rose-bright);text-decoration:underline;">bookings@jennifersmodel.com</a>).
+            Thank you, <strong>${clientName}</strong>. Your private reservation request for <strong>${clientDuration}</strong> has been transmitted directly to Kendra Lust (<a href="mailto:bookkendralust@proton.me" style="color:var(--rose-bright);text-decoration:underline;">bookkendralust@proton.me</a>).
           </p>
           <p class="status-desc-text" style="font-size:0.86rem;color:var(--text-muted);margin-top:0.35rem;">
             Kendra will review your screening details and respond discreetly via email or phone within 30 minutes.
           </p>
           <div class="status-footer-note">
-            Direct VIP Concierge: <a href="mailto:bookings@jennifersmodel.com">bookings@jennifersmodel.com</a> • Base: Tysons Corner, VA (DC Metro)
+            Direct VIP Concierge: <a href="mailto:bookkendralust@proton.me">bookkendralust@proton.me</a> • Base: Tysons Corner, VA (DC Metro)
           </div>
         </div>
       `;
